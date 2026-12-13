@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laser Engraving Ready Graphics (DXF / EzCad2) | I am amar</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-dark: #07060a;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --accent-amber: #ffb800;
+      --accent-orange: #ff6b00;
+      --accent-cyan: #00f0ff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: "Space Grotesk", sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Navbar */
+    .navbar {
+      width: 100%;
+      padding: 1.4rem 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(7, 6, 10, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .logo {
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-amber), var(--accent-orange));
+      box-shadow: 0 0 14px var(--accent-amber);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--accent-amber);
+      box-shadow: 0 0 18px rgba(255, 184, 0, 0.25);
+    }
+
+    /* Hero */
+    .laser-hero {
+      padding: 4rem 6%;
+      background:
+        radial-gradient(circle at 75% 40%, rgba(255, 184, 0, 0.14), transparent 50%),
+        radial-gradient(circle at 15% 80%, rgba(255, 107, 0, 0.1), transparent 45%),
+        var(--bg-dark);
+    }
+
+    .hero-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .kicker {
+      font-family: "Caveat", cursive;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 700;
+      color: var(--accent-amber);
+      margin-bottom: 0.6rem;
+    }
+
+    h1 {
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.2rem;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, var(--accent-amber), var(--accent-orange), #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .lead {
+      font-size: clamp(1rem, 1.4vw, 1.18rem);
+      line-height: 1.7;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 2rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 2rem;
+    }
+
+    .badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 184, 0, 0.1);
+      border: 1px solid rgba(255, 184, 0, 0.35);
+      color: #fde68a;
+    }
+
+    .hero-img-wrap {
+      flex: 0 0 auto;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-img {
+      max-height: 72vh;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 32px rgba(255, 184, 0, 0.28));
+    }
+
+    .btn {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: 0.98rem;
+      padding: 0.95rem 2rem;
+      border-radius: 999px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-amber), var(--accent-orange));
+      color: #090602;
+      box-shadow: 0 10px 28px rgba(255, 184, 0, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 36px rgba(255, 184, 0, 0.45);
+    }
+
+    /* Pricing Section */
+    .section {
+      padding: 5rem 6%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      font-size: 1.05rem;
+    }
+
+    .pricing-card {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .price-box {
+      padding: 1.8rem;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .price-box:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-amber);
+    }
+
+    .price-box.highlight {
+      background: linear-gradient(145deg, rgba(255, 184, 0, 0.12), rgba(255, 107, 0, 0.06));
+      border-color: rgba(255, 184, 0, 0.45);
+    }
+
+    .price-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-amber);
+      margin-bottom: 0.5rem;
+    }
+
+    .price-value {
+      font-family: "Syne", sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 0.4rem;
+    }
+
+    .price-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Sample Work Section */
+    .sample-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .sample-card {
+      border-radius: 22px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .sample-card img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sample-info {
+      padding: 1.4rem 1.6rem;
+    }
+
+    .sample-info h3 {
+      font-family: "Syne", sans-serif;
+      font-size: 1.25rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .sample-info p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 3rem 6%;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        flex-direction: column;
+        text-align: left;
+      }
+      .hero-img {
+        max-height: 50vh;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        padding: 0.9rem 1rem;
+      }
+      .logo {
+        font-size: 1.05rem;
+      }
+      .nav-pill {
+        font-size: 0.68rem;
+        padding: 0.4rem 0.75rem;
+      }
+      .laser-hero,
+      .section {
+        padding: 3rem 5%;
+      }
+      .sample-grid,
+      .pricing-card {
+        grid-template-columns: 1fr;
+      }
+      .sample-card img {
+        height: 240px;
+      }
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <span class="logo-dot"></span>
+      <span>I am amar</span>
+    </a>
+    <div class="nav-actions">
+      <a href="index.html" class="nav-pill">&larr; Back Home</a>
+      <a
+        href="https://wa.me/919699867990?text=Hi%20Amar%2C%20I%20need%20laser%20engraving%20DXF%20graphic%20work."
+        target="_blank"
+        rel="noopener"
+        class="nav-pill"
+      >
+        WhatsApp Me
+      </a>
+    </div>
+  </nav>
+
+  <section class="laser-hero">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <div class="kicker">Precision Vector Craft</div>
+        <h1>
+          Laser Engraving <span>Ready Graphics</span>
+        </h1>
+        <p class="lead">
+          Clean, closed-path vector artwork engineered specifically for fiber, CO2, and diode
+          laser machines. Ready to import directly into EzCad2 without broken lines or double cuts.
+        </p>
+        <div class="badges">
+          <span class="badge">DXF Ready</span>
+          <span class="badge">EzCad2 Compatible</span>
+          <span class="badge">Clean Vector Paths</span>
+          <span class="badge">3 Free Revisions</span>
+        </div>
+        <a
+          href="https://wa.me/919699867990?text=Hi%20Amar%2C%20I%20want%20to%20order%20Laser%20Engraving%20DXF%20graphic%20work%20(%E2%82%B9300)."
+          target="_blank"
+          rel="noopener"
+          class="btn btn-primary"
+        >
+          Order Now on WhatsApp (+91 96998 67990) &rarr;
+        </a>
+      </div>
+
+      <div class="hero-img-wrap">
+        <img src="assets/amar-laser.png" alt="Amar laser engraving DXF graphics" class="hero-img" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="kicker">Simple &amp; Transparent</div>
+    <h2 class="section-title">Pricing &amp; Revisions</h2>
+    <p class="section-sub">Straightforward rates for production-ready DXF / EzCad2 files.</p>
+
+    <div class="pricing-card">
+      <div class="price-box highlight">
+        <div class="price-label">Total Package</div>
+        <div class="price-value">&#8377;300</div>
+        <p class="price-desc">Complete laser-ready DXF &amp; vector graphic design.</p>
+      </div>
+
+      <div class="price-box">
+        <div class="price-label">Advance Fee</div>
+        <div class="price-value">&#8377;100</div>
+        <p class="price-desc">Pay &#8377;100 upfront to start your custom design.</p>
+      </div>
+
+      <div class="price-box">
+        <div class="price-label">After Completion</div>
+        <div class="price-value">&#8377;200</div>
+        <p class="price-desc">Pay the remaining &#8377;200 once your final DXF is ready.</p>
+      </div>
+
+      <div class="price-box">
+        <div class="price-label">Revisions</div>
+        <div class="price-value">3 Free</div>
+        <p class="price-desc">Includes 3 free revisions. Need more? &#8377;100 extra for 3 more revisions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="samples">
+    <div class="kicker">Real Client Project</div>
+    <h2 class="section-title">Before &amp; After: Client Image &rarr; Laser-Ready DXF</h2>
+    <p class="section-sub">Converted from a rough color client graphic into a crisp, EzCad2-ready black &amp; white vector.</p>
+
+    <div class="sample-grid">
+      <div class="sample-card">
+        <img src="assets/cindrella-before.jpg" alt="Client Original Graphic" style="object-fit: contain; background: #ffffff; padding: 1rem;" />
+        <div class="sample-info">
+          <h3>01. Before (Client's Original)</h3>
+          <p>Raw multi-color raster image provided by the client—not suitable for direct laser marking.</p>
+        </div>
+      </div>
+
+      <div class="sample-card">
+        <img src="assets/cindrella-after.jpg" alt="Final Laser-Ready DXF Work" style="object-fit: contain; background: #ffffff; padding: 1rem;" />
+        <div class="sample-info">
+          <h3>02. After (Final Laser-Ready Work)</h3>
+          <p>Clean monochrome vector with crisp edges, balanced layout, and EzCad2-compatible paths.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    &copy; 2026 I am amar &mdash; Laser Engraving DXF Graphics &bull; WhatsApp: +91 96998 67990
+  </footer>
+</body>
+</html>
